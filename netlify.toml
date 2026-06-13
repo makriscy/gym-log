@@ -1,0 +1,10 @@
+# Netlify config — used when you connect this repo to Netlify (Git deploys).
+# For drag-and-drop deploys, public/_redirects handles SPA routing instead.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
