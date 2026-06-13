@@ -5,6 +5,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext.jsx';
 import { useData } from './context/DataProvider.jsx';
 import TabBar from './components/TabBar.jsx';
+import TopBar from './components/TopBar.jsx';
 import AuthScreen from './screens/AuthScreen.jsx';
 import LogScreen from './screens/LogScreen.jsx';
 import HistoryScreen from './screens/HistoryScreen.jsx';
@@ -48,6 +49,7 @@ export default function App() {
         <AuthScreen />
       ) : (
         <>
+          <TopBar />
           {offline && (
             <div className="offline-bar">
               Offline{pendingWrites > 0 ? ` · ${pendingWrites} change${pendingWrites === 1 ? '' : 's'} will sync` : ' · showing saved data'}

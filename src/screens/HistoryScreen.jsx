@@ -141,11 +141,17 @@ export default function HistoryScreen() {
       <div className="screen-head">
         <h1 className="screen-title">History</h1>
       </div>
-      <FilterBar
-        dates={dates} exercises={exercises}
-        dateF={dateF} exF={exF} setDateF={setDateF} setExF={setExF}
-      />
-      {visible.length === 0 && <div className="empty-hint">No sessions match these filters.</div>}
+      {sessions.length > 0 && (
+        <FilterBar
+          dates={dates} exercises={exercises}
+          dateF={dateF} exF={exF} setDateF={setDateF} setExF={setExF}
+        />
+      )}
+      {sessions.length === 0 ? (
+        <div className="empty-hint">No workouts yet.<br />Head to the Log tab to record your first session.</div>
+      ) : visible.length === 0 ? (
+        <div className="empty-hint">No sessions match these filters.</div>
+      ) : null}
       <div className="hist-list">
         {visible.map((s) =>
           layout === 'grid'

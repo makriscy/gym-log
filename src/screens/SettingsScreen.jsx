@@ -21,7 +21,7 @@ function providerLabel(user) {
 
 export default function SettingsScreen() {
   const { mode, prefs, updateProfile } = useData();
-  const { user, signOut, signInGoogle } = useAuth();
+  const { user, signOut, exitLocal } = useAuth();
 
   return (
     <div className="screen">
@@ -37,11 +37,11 @@ export default function SettingsScreen() {
               <div className="account-avatar account-avatar-local">!</div>
               <div className="account-info">
                 <div className="account-name">This device only</div>
-                <div className="set-note">History is saved on this device. Sign in to back it up to your account.</div>
+                <div className="set-note">History is saved on this device. Sign in to back it up and sync across devices.</div>
               </div>
             </div>
             <div className="account-btns">
-              <button className="btn-small" onClick={() => signInGoogle()}>Sign in with Google</button>
+              <button className="btn-small" onClick={exitLocal}>Sign in or create account</button>
             </div>
           </div>
         ) : (

@@ -1,8 +1,6 @@
 // local.js — localStorage persistence: "Skip" (device-only) mode, the offline
 // read mirror for signed-in accounts, and the pending-write queue.
 
-import { SEED_SESSIONS } from './data.js';
-
 const K_LOCAL_MODE = 'gymlog.localMode';      // '1' when the user chose "Skip"
 const K_LOCAL_SESSIONS = 'gymlog.local.sessions';
 const K_LOCAL_PREFS = 'gymlog.local.prefs';
@@ -28,12 +26,10 @@ export const isLocalMode = () => localStorage.getItem(K_LOCAL_MODE) === '1';
 export function enterLocalMode() { localStorage.setItem(K_LOCAL_MODE, '1'); }
 export function exitLocalMode() { localStorage.removeItem(K_LOCAL_MODE); }
 
+// Device-only history starts empty — each device shows only what that person logs
+// (no demo/seed data, so a shared link never looks pre-filled).
 export function loadLocalSessions() {
-  const stored = read(K_LOCAL_SESSIONS, null);
-  if (stored) return stored;
-  // First run in device-only mode: pre-load the notepad sessions so it isn't empty.
-  write(K_LOCAL_SESSIONS, SEED_SESSIONS);
-  return SEED_SESSIONS;
+  return read(K_LOCAL_SESSIONS, []);
 }
 export const saveLocalSessions = (sessions) => write(K_LOCAL_SESSIONS, sessions);
 

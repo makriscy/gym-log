@@ -20,50 +20,6 @@ export function uid() {
   });
 }
 
-// kg helper — sets carry { kg, reps }
-function S(kg, reps, n) {
-  const arr = [];
-  for (let i = 0; i < n; i++) arr.push({ kg, reps });
-  return arr;
-}
-
-// Seed sessions from the user's notepad photo. Used to pre-fill local ("skip")
-// mode; real accounts start empty and build their own history.
-export const SEED_SESSIONS = [
-  {
-    id: 's1', date: '2026-06-05',
-    entries: [
-      { id: 's1a', exercise: 'Squat', reps: 5, sets: [{ kg: 60, reps: 5 }, { kg: 80, reps: 5 }, { kg: 80, reps: 5 }, { kg: 80, reps: 5 }] },
-      { id: 's1b', exercise: 'OH Press', reps: 5, sets: S(40, 5, 5) },
-      { id: 's1c', exercise: 'T-Bar Row', reps: 10, sets: S(40, 10, 4) },
-    ],
-  },
-  {
-    id: 's2', date: '2026-06-08',
-    entries: [
-      { id: 's2a', exercise: 'Bench Press', reps: 5, sets: S(65, 5, 5) },
-      { id: 's2b', exercise: 'Deadlift', reps: 5, sets: S(100, 5, 3) },
-      { id: 's2c', exercise: 'Lat Pulldown', reps: 10, sets: S(60, 10, 4) },
-    ],
-  },
-  {
-    id: 's3', date: '2026-06-10',
-    entries: [
-      { id: 's3a', exercise: 'Squat', reps: 5, sets: S(82.5, 5, 3) },
-      { id: 's3b', exercise: 'OH Press', reps: 5, sets: [{ kg: 40, reps: 5 }, { kg: 40, reps: 5 }, { kg: 40, reps: 5 }, { kg: 42.5, reps: 5 }, { kg: 42.5, reps: 5 }] },
-      { id: 's3c', exercise: 'T-Bar Row', reps: 10, sets: S(45, 10, 4) },
-    ],
-  },
-  {
-    id: 's4', date: '2026-06-12',
-    entries: [
-      { id: 's4a', exercise: 'Bench Press', reps: 5, sets: S(70, 5, 5) },
-      { id: 's4b', exercise: 'Deadlift', reps: 5, sets: S(110, 5, 3) },
-      { id: 's4c', exercise: 'Single-Arm Row', reps: 10, sets: S(20, 10, 4) },
-    ],
-  },
-];
-
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
