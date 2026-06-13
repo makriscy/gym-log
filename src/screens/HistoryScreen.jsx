@@ -7,6 +7,7 @@ import { useToast } from '../context/ToastContext.jsx';
 import { computePRs, recentExercises, fmtDate, fmtDateLong, fmtKg } from '../lib/data.js';
 import Sheet from '../components/Sheet.jsx';
 import EntryEditor from '../components/EntryEditor.jsx';
+import ScreenHead from '../components/ScreenHead.jsx';
 
 function FilterBar({ dates, exercises, dateF, exF, setDateF, setExF }) {
   return (
@@ -138,9 +139,7 @@ export default function HistoryScreen() {
 
   return (
     <div className="screen">
-      <div className="screen-head">
-        <h1 className="screen-title">History</h1>
-      </div>
+      <ScreenHead title="History" />
       {sessions.length > 0 && (
         <FilterBar
           dates={dates} exercises={exercises}

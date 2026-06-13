@@ -3,6 +3,7 @@
 
 import { useData } from '../context/DataProvider.jsx';
 import { computePRs, fmtDate, fmtKg } from '../lib/data.js';
+import ScreenHead from '../components/ScreenHead.jsx';
 
 export default function PRScreen() {
   const { sessions } = useData();
@@ -11,9 +12,7 @@ export default function PRScreen() {
 
   return (
     <div className="screen">
-      <div className="screen-head">
-        <h1 className="screen-title">Personal records</h1>
-      </div>
+      <ScreenHead title="Personal records" />
       {names.length === 0 && <div className="empty-hint">No PRs yet — go lift something.</div>}
       <div className="pr-list">
         {names.map((n) => {

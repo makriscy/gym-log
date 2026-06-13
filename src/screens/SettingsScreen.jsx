@@ -4,6 +4,7 @@
 
 import { useData } from '../context/DataProvider.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import ScreenHead from '../components/ScreenHead.jsx';
 
 const STYLES = [
   { name: 'Notebook', bg: '#f2ecdc', ink: '#2a3580', font: "'Kalam', cursive" },
@@ -25,9 +26,7 @@ export default function SettingsScreen() {
 
   return (
     <div className="screen">
-      <div className="screen-head">
-        <h1 className="screen-title">Settings</h1>
-      </div>
+      <ScreenHead title="Settings" />
 
       <div className="set-section">
         <div className="set-section-label">Account</div>

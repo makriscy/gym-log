@@ -7,6 +7,7 @@ import { useToast } from '../context/ToastContext.jsx';
 import { lastUsed, fmtKg, fmtDateLong, todayISO, uid } from '../lib/data.js';
 import EntryEditor from '../components/EntryEditor.jsx';
 import ExercisePicker from '../components/ExercisePicker.jsx';
+import ScreenHead from '../components/ScreenHead.jsx';
 
 function LogGuided({ draft, setDraft, openPicker, onEdit, finish }) {
   const removeEntry = (id) => setDraft({ ...draft, entries: draft.entries.filter((e) => e.id !== id) });
@@ -85,8 +86,7 @@ export default function LogScreen() {
 
   return (
     <div className="screen">
-      <div className="screen-head">
-        <h1 className="screen-title">Log workout</h1>
+      <ScreenHead title="Log workout">
         <label className="date-pill">
           <span>{fmtDateLong(draft.date)}</span>
           <input
@@ -94,7 +94,7 @@ export default function LogScreen() {
             onChange={(e) => e.target.value && setDraft((d) => ({ ...d, date: e.target.value }))}
           />
         </label>
-      </div>
+      </ScreenHead>
       <LogGuided
         draft={draft} setDraft={setDraft}
         openPicker={() => setPicker(true)} onEdit={setEditingId} finish={finish}
